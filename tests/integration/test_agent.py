@@ -32,7 +32,7 @@ def test_agent_stream() -> None:
     runner = Runner(agent=root_agent, session_service=session_service, app_name="test")
 
     message = types.Content(
-        role="user", parts=[types.Part.from_text(text="Why is the sky blue?")]
+        role="user", parts=[types.Part.from_text(text="Check the status of my DHL shipment TRK-882711. If there are any delays, optimize the route from Miami to Atlanta.")]
     )
 
     events = list(

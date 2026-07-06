@@ -73,7 +73,7 @@ orchestrator = LlmAgent(
         "When a user asks about a shipment, first check the carrier status using the carrier_analyst tool. "
         "If there is a delay or issue, use the route_optimizer tool to calculate a new route. "
         "Finally, decide if a human approval is required for the route change. If human approval is required, "
-        "you MUST output: 'ROUTE_CHANGE_APPROVAL_REQUIRED: [reason]'. Otherwise, output the final route recommendation."
+        "you MUST output: 'ROUTE_CHANGE_APPROVAL_REQUIRED: [reason and proposed route details]'. Otherwise, output the final route recommendation."
     ),
     tools=[
         AgentTool(carrier_analyst),
@@ -152,6 +152,7 @@ def security_checkpoint(ctx: Context, node_input: Any) -> Event:
 def route_decision(ctx: Context, node_input: Any) -> Event:
     """Decides if the orchestrator output requires human review."""
     output_str = str(node_input)
+    ctx.state["final_recommendation"] = output_str
     if "ROUTE_CHANGE_APPROVAL_REQUIRED" in output_str:
         ctx.state["requires_approval"] = True
         reason_match = re.search(r"ROUTE_CHANGE_APPROVAL_REQUIRED:\s*(.*)", output_str, re.IGNORECASE)

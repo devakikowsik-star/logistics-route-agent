@@ -26,7 +26,7 @@ from app.app_utils.telemetry import setup_telemetry
 from app.app_utils.typing import Feedback
 
 # Load environment variables from .env file at runtime
-load_dotenv()
+load_dotenv(override=True)
 
 
 class AgentEngineApp(AdkApp):
